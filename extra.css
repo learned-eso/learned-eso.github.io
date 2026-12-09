@@ -1,0 +1,45 @@
+
+.plain-words { max-width:760px; margin:18px auto 34px; padding-left:1.3em; }
+.plain-words li { margin-block:6px; }
+.result-card { border:1px solid var(--line); background:#fff; border-radius:10px; padding:26px 28px; margin-block:28px; }
+.result-tag { font-size:14px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); font-weight:600; margin-bottom:6px; }
+.result-card video.single { width:100%; margin-top:16px; border:1px solid var(--line); background:#fff; }
+.frame-slider { margin-top:18px; }
+.frame-slider img { width:100%; border:1px solid var(--line); background:#fff; }
+.frame-slider label { display:flex; align-items:center; gap:14px; margin-top:12px; font-size:16px; color:var(--muted); }
+.frame-slider input[type=range] { flex:1; accent-color:var(--accent); }
+.frame-slider output { min-width:6ch; font-variant-numeric:tabular-nums; color:var(--ink); }
+.proof-map { margin-top:34px; }
+.proof-map img { margin:auto; }
+.proof-map figcaption, .method-figure figcaption { margin-top:10px; font-size:15px; color:var(--muted); text-align:center; }
+
+
+.video-caption { max-width:860px; margin:12px auto 0; font-size:15px; line-height:1.6; color:var(--muted); text-align:left; }
+.card-text { max-width:860px; margin:14px auto 0; font-size:17px; line-height:1.65; text-align:left; }
+.card-setting { max-width:860px; margin:14px auto 0; padding:10px 14px; border-left:3px solid var(--tint); background:var(--paper); font-size:15px; line-height:1.6; color:var(--muted); text-align:left; }
+.figure-note { max-width:860px; margin:10px auto 0; font-size:15px; line-height:1.6; color:var(--muted); text-align:left; }
+.result-card .media-group-title { margin-bottom:4px; }
+.result-card .media-group-header { margin:18px 0 0; min-height:30px; }
+.card-figure { margin-top:18px; }
+.card-figure img { width:100%; border:1px solid var(--line); background:#fff; }
+figcaption.long { max-width:860px; margin-inline:auto; text-align:left; }
+.method-figure img { width:100%; }
+.eq { max-width:860px; margin:8px auto 0; overflow-x:auto; overflow-y:hidden; text-align:center; }
+.result-card .choice-table { margin-top:20px; }
+.metrics-table caption { caption-side:top; text-align:left; font-size:15px; color:var(--muted); padding:0 0 8px; }
+.metrics-table.compact { min-width:0; }
+.metrics-table thead tr + tr th { font-weight:400; padding-top:0; }
+.result-card details.data { margin:18px auto 0; max-width:860px; }
+.symbol-list.methods dt { font-family:inherit; font-weight:600; font-size:16px; }
+.proof-map-scroll { overflow-x:auto; border:1px solid var(--line); border-radius:7px; background:#fff; padding:10px; }
+.proof-map-scroll img { width:100%; min-width:760px; }
+.proof-map figcaption.long { margin-top:12px; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.frame-slider label mjx-container { margin:0 !important; }
+@media (max-width:600px) {
+  .result-card { padding:18px 14px; margin-block:20px; }
+  .card-text { font-size:16px; }
+  .frame-slider label { flex-wrap:wrap; gap:8px 12px; }
+  .frame-slider input[type=range] { flex-basis:100%; }
+  .result-card .media-group-header { justify-content:flex-start; }
+}
