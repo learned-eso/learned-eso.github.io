@@ -13,7 +13,10 @@
   var img = scroller ? scroller.querySelector("img") : null;
   var svg = null;
   var current = -1;
-  var NAMES = { L: "Lemma", D: "Definition", T: "Theorem", P: "Proposition", C: "Corollary", R: "Remark" };
+  
+  var KO = /^ko\b/i.test(document.documentElement.getAttribute("lang") || "");
+  var NAMES = KO ? { L: "\uBCF4\uC870\uC815\uB9AC", D: "\uC815\uC758", T: "\uC815\uB9AC", P: "\uBA85\uC81C", C: "\uB530\uB984\uC815\uB9AC", R: "\uBE44\uACE0" }
+                 : { L: "Lemma", D: "Definition", T: "Theorem", P: "Proposition", C: "Corollary", R: "Remark" };
   var KEEP_ID = /^(box|boxtext|arrow|arrowlabel)-/;
 
   function words(el, name) { return (el.getAttribute(name) || "").split(/\s+/).filter(Boolean); }
@@ -60,6 +63,12 @@
   function statusText(i) {
     var p = panels[i];
     var main = words(p, "data-boxes").map(boxName), rel = words(p, "data-related").map(boxName);
+    if (KO) {
+      var k = (i + 1) + "/" + panels.length + "\uB2E8\uACC4: " + (p.getAttribute("data-title") || "") + ".";
+      if (main.length) k += " \uC9C0\uB3C4\uC5D0\uC11C \uCC44\uC6CC \uD45C\uC2DC: " + main.join(", ") + ".";
+      if (rel.length) k += " \uD14C\uB450\uB9AC\uB85C \uD45C\uC2DC: " + rel.join(", ") + ".";
+      return k;
+    }
     var t = "Step " + (i + 1) + " of " + panels.length + ": " + (p.getAttribute("data-title") || "") + ".";
     if (main.length) t += " Filled in the map: " + main.join(", ") + ".";
     if (rel.length) t += " Outlined: " + rel.join(", ") + ".";

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learned ESO: Extended state observers with learned nominal models: gain-mismatch tolerance and accuracy limits</title>
-  <meta name="description" content="Extended state observers whose nominal drift and input gain are neural networks: the tolerated gain mismatch, explicit observer-gain thresholds and an accuracy limit under measurement noise (manuscript in preparation).">
+  <title>Learned-model extended state observers: gain mismatch up to the Hurwitz limit for relative degree two, and noise-limited accuracy</title>
+  <meta name="description" content="Learned-model extended state observers, whose nominal drift and input gain are neural networks: the tolerated gain mismatch, explicit observer-gain thresholds and an accuracy limit under measurement noise (manuscript in preparation).">
   <link rel="canonical" href="https://learned-eso.github.io/">
   <link rel="icon" href="favicon.svg?v=20261208" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261208">
@@ -18,16 +18,16 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner">
-      <a class="wordmark" href="#top">Learned ESO</a>
+      <a class="wordmark" href="#top">Learned-model ESO</a>
       <nav aria-label="Main navigation">
-        <a href="#videos">Video</a><a href="#simulations">Simulations</a><a href="#abstract">Abstract</a><a href="#idea">Key idea</a><a href="#results">Results</a><a href="#example">Two-link arm</a><a href="#proofs">Proof</a><a href="#citation">Citation</a>
+        <a href="#videos">Video</a><a href="#simulations">Simulations</a><a href="#abstract">Abstract</a><a href="#idea">Key idea</a><a href="#results">Results</a><a href="#example">Two-link arm</a><a href="#proofs">Proof</a><a href="#citation">Citation</a><a href="ko/" lang="ko" hreflang="ko">한국어</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero page-width" aria-labelledby="paper-title">
-      <h1 id="paper-title">Extended state observers with learned nominal models: gain-mismatch tolerance and accuracy limits</h1>
+      <h1 id="paper-title">Learned-model extended state observers: gain mismatch up to the Hurwitz limit for relative degree two, and noise-limited accuracy</h1>
       <p class="authors"><strong>Sesun You</strong><sup>1</sup> &nbsp;·&nbsp; <strong>Wonhee Kim</strong><sup>2,*</sup></p>
       <p class="affiliations"><sup>1</sup>Department of Electronics Engineering, Incheon National University, Republic of Korea &nbsp;&nbsp;·&nbsp;&nbsp; <sup>2</sup>School of Energy Systems Engineering, Chung-Ang University, Republic of Korea &nbsp;&nbsp;·&nbsp;&nbsp; <sup>*</sup>Corresponding author</p>
       <p class="venue">Manuscript in preparation · 2026</p>
@@ -81,14 +81,14 @@
     <section class="abstract-section section-space" id="abstract" aria-labelledby="abstract-title">
       <div class="reading-width">
         <h2 id="abstract-title">Abstract</h2>
-        <p>Several extended state observers (ESOs) use neural nominal models, but with output feedback and measurement noise, stability thresholds are only shown to exist. We study an ESO for input-affine systems of relative degree \(r\) in which networks supply the nominal drift and input gain, with output noise bounded by \(\delta\). The mismatch between true and learned input gains and the saturation against peaking enter the observer error as one sector nonlinearity. Its parameters move at rates bounded independently of the observer gain, so a Lur'e&ndash;Postnikov Lyapunov function can replace the circle criterion of earlier results. For one input and \(r\le 2\) such a function exists exactly when the gain ratio stays in the Hurwitz range of the fast characteristic polynomial; in the noise-free autonomous loop, an equilibrium whose gain ratio lies outside the closure of this range is unstable for large observer gains. For \(r=2\) with binomial gains, the guaranteed range of a state-dependent gain ratio grows from \((0,3)\) to \((0,9)\), the exact range for constant ratios. An explicit observer-gain threshold and noise level follow from plant constants and network Lipschitz constants; in an example they are conservative by orders of magnitude. If the lumped disturbance has amplitude at most \(\Lambda_0\) and rate at most \(\Lambda_1\), no causal estimator guarantees an error below \(\min\{\Lambda_0,\delta^{1/(r+1)}\Lambda_1^{r/(r+1)}\}\); for small noise the ESO attains this order. The residual slope of the drift network, not its uniform error, enters the Lipschitz part of \(\Lambda_1\). Simulations, including a two-link arm, illustrate the results.</p>
+        <p>Several extended state observers (ESOs) use neural nominal models, but with output feedback and measurement noise, stability thresholds are only shown to exist. We study a learned-model ESO, built on a learned drift and an input-gain model, for input-affine systems of relative degree \(r\) with output noise bounded by \(\delta\). The input-gain mismatch and the saturation against peaking enter the observer error as one sector nonlinearity. Its parameters move at rates bounded independently of the observer gain, so a Lur'e&ndash;Postnikov Lyapunov function can replace the circle criterion of earlier results. For one input and \(r\le 2\) such a function exists exactly when the gain ratio stays in the Hurwitz range of the fast characteristic polynomial; in the noise-free autonomous loop, an equilibrium whose gain ratio lies outside the closure of this range is unstable for large observer gains. For \(r=2\) with binomial gains, the range of a state-dependent gain ratio guaranteed for large observer gains grows from \((0,3)\) to \((0,9)\), the exact range for constant ratios. An explicit observer-gain threshold and noise level follow from plant constants and network Lipschitz constants; in an example they are conservative by orders of magnitude. If the lumped disturbance has amplitude at most \(\Lambda_0\) and rate at most \(\Lambda_1\), no causal estimator guarantees an error below \(\min\{\Lambda_0,\delta^{1/(r+1)}\Lambda_1^{r/(r+1)}\}\); for small noise the ESO attains this order. The residual slope of the drift network, not its uniform error, enters the Lipschitz part of \(\Lambda_1\). Simulations, including a two-link arm, illustrate the results.</p>
       </div>
     </section>
 
     <section class="page-width section-space" id="idea" aria-labelledby="idea-title">
       <h2 id="idea-title">Key idea in plain words</h2>
       <ol class="plain-words">
-        <li>An extended state observer (ESO) estimates everything the nominal model misses as one lumped disturbance \(\sigma\). Here neural networks supply the nominal model, including the input gain, so the learned gain differs from the true one by a factor, the gain ratio \(\kappa\).</li>
+        <li>An extended state observer (ESO) estimates everything the nominal model misses as one lumped disturbance \(\sigma\). Here neural networks supply the nominal model, including the input gain (a learned-model ESO), so the learned gain differs from the true one by a factor, the gain ratio \(\kappa\).</li>
         <li>This mismatch and the saturation that protects the plant from the observer's initial peaking act on the observer error as one nonlinearity, with slope \(\kappa\) or 1 (figure, left). Its parameters follow the plant state and time at rates bounded independently of the observer gain, so for large gains they change slowly compared with the observer (figure, right). A Lyapunov function of Lur'e&ndash;Postnikov type that changes with \(\kappa\) can then take the place of the circle criterion.</li>
         <li>For one input and relative degree at most two, such a function exists exactly when the gain ratio stays in the Hurwitz range, where the observer with a constant ratio is stable. For relative degree two with binomial gains this range is \((0,9)\); earlier conditions for a state-dependent ratio gave \((0,3)\).</li>
         <li>Measurement noise limits the accuracy of every estimator, and for small noise the ESO attains the order of this limit (Theorem 13). The limit does not involve the networks; in the upper bound, the drift network enters the Lipschitz part of the rate bound \(\Lambda_1\) through the slope of its residual, not its uniform error.</li>
@@ -122,7 +122,7 @@
 
       <article class="result-card" id="ratio" aria-labelledby="ratio-title">
         <p class="result-tag">Lemma 7 · Corollary 11</p>
-        <h3 class="media-group-title" id="ratio-title">For one input, \(r=2\) and binomial gains, the guaranteed range of a state-dependent gain ratio grows from (0, 3) to (0, 9)</h3>
+        <h3 class="media-group-title" id="ratio-title">For one input, \(r=2\) and binomial gains, the range of a state-dependent gain ratio guaranteed for large observer gains grows from (0, 3) to (0, 9)</h3>
         <p class="card-text">A fast certificate (Definition 5) is a Lyapunov function of the observer error for frozen \(\kappa\) and \(\sigma\) that changes boundedly when they move. For one input, \(r=2\) and \(a=(3,3,1)\), one exists exactly when \([\kappa_-,\kappa_+]\subset(0,9)\) (Lemmas 6(a) and 7(b), Section 3.2), and then, under Assumptions 1&ndash;3, the conclusions of Theorem 8 hold for large observer gains. An equilibrium of the noise-free autonomous loop whose gain ratio \(\kappa^\ast\) lies outside \([0,9]\) is unstable for all large \(\ell\) (Corollary 11).</p>
         <p class="card-setting">Section 5.1: \(\ddot x_1=-\sin x_1-0.5\dot x_1+g(x_1)(u+d)\), \(g(x_1)=\kappa_c(1+0.1\cos3x_1)\), \(\hat g=1\), \(\hat f(x)=-0.8\sin x_1-0.4x_2\), \(d=0.5\), \(M=20\), no noise, \(\ell=500\), Runge&ndash;Kutta step \(1/(30\ell)\). The gain ratio ranges over \([0.9\kappa_c,\kappa_+]\) with \(\kappa_+=1.1\kappa_c\) and is largest at the equilibrium \(x_1=0\).</p>
         <div class="frame-slider" data-frames="assets/ratio/frame_{i}.png" data-count="43" data-values='["0.5","0.75","1","1.25","1.5","1.75","2","2.25","2.5","2.75","3","3.25","3.5","3.75","4","4.25","4.5","4.75","5","5.25","5.5","5.75","6","6.25","6.5","6.75","7","7.25","7.5","7.75","8","8.25","8.5","8.75","9","9.25","9.5","9.75","10","10.25","10.5","10.75","11"]' data-version="20261208" data-alt="Gain-ratio example at observer gain 500 with largest gain ratio {v}: the marker on the admitted ranges and on the largest-error curve, and the estimation error over 12 seconds">
@@ -130,7 +130,12 @@
           <label>Largest gain ratio \(\kappa_+\) <input type="range" min="0" max="42" step="1" value="33" aria-label="Largest gain ratio kappa plus"> <output aria-live="polite"></output></label>
         </div>
         <p class="figure-note">Top left: ranges admitted for a state-dependent gain ratio by the circle criterion (Freidovich and Khalil, 2008; Khalil, 2017), \((0,2)\), by Xue and Huang (2018), \((0,3)\), and by Lemma 7(b), \((0,9)\); open circles mark excluded end points (Table 1 of the manuscript lists two more conditions). Bottom left: largest error on \([8,12]\) s over the grid at \(\ell=500\), from the sweep behind Fig. 1(a); dashed lines at 2, 3 and 9 as in Fig. 1(a). Right: estimation error for the chosen \(\kappa_+\), largest value in each 10 ms bin of 0.2 ms samples; shaded: the window \([8,12]\) s. The first peak is the peaking of the high-gain observer, which the saturation keeps away from the plant.</p>
-        <p class="card-text">At \(\ell=500\) the error on \([8,12]\) s stays below \(10^{-3}\) up to \(\kappa_+=8.75\). The largest such grid value is 5.5, 7.0, 8.0 and 8.5 for \(\ell=20\), 50, 100 and 200, and stays at 8.75 for \(\ell=2000\). This threshold on a finite window indicates convergence and is not a stability boundary. That the threshold approaches 9 only as \(\ell\) grows agrees with Lemma 7(b), whose decay rate vanishes as \(\kappa_+\to9\), so \(\ell_1\) grows without bound. For \(\kappa_+\ge9\) the error grows until the saturation limits it, at every gain tested. The boundary value 9 itself is not covered by Corollary 11.</p>
+        <p class="card-text">At \(\ell=500\) the error on \([8,12]\) s stays below \(10^{-3}\) up to \(\kappa_+=8.75\). The largest such grid value, which indicates convergence on a finite window, is 5.5, 7.0, 8.0 and 8.5 for \(\ell=20\), 50, 100 and 200, and stays at 8.75 for \(\ell=2000\). The linearization at the equilibrium is stable up to \(\kappa_+=6.62\), 7.73, 8.29, 8.62, 8.84 and 8.96 for \(\ell=20\), 50, 100, 200, 500 and 2000, about \(9-80/\ell\) for \(\ell\ge100\). That it approaches 9 only as \(\ell\) grows agrees with Lemma 7(b), whose decay rate vanishes as \(\kappa_+\to9\), so \(\ell_1\) grows without bound. For \(\kappa_+\ge9\) the error grows until the saturation limits it, at every gain tested. The value 9 itself is not covered by Corollary 11.</p>
+        <p class="card-text"><strong>Beyond relative degree two.</strong> For \(r\ge3\) the matrix inequality of Lemma 6(a) is linear in \((P,\beta,\tau)\). For binomial gains and \(r=3,4,5\), certificates found numerically and checked in exact rational arithmetic cover every sector inside \([0.05,k_2]\) with \(k_2=4.99\), 3.88 and 3.36, against \(\sup\mathcal K_H=5\), 3.89 and 3.37 and the bound \(2+2/r\) of Xue and Huang (2018) (Section 3.2). These are certificates for these sectors, not a closed-form result; closed-form certificates for \(r\ge3\) remain open.</p>
+        <figure class="card-figure">
+          <img src="assets/rge3.png?v=20261209" width="1280" height="560" loading="lazy" alt="Bars for relative degrees 2 to 5. Relative degree 2: Hurwitz boundary 9, Lemma 7(b) 9 proved, quadratic certificate 3.45, Xue and Huang 3. Degree 3: Hurwitz 5, numerical certificate 4.99, quadratic 2.97, Xue and Huang 2.67. Degree 4: Hurwitz 3.89, numerical 3.88, quadratic 2.74, Xue and Huang 2.5. Degree 5: Hurwitz 3.37, numerical 3.36, quadratic 2.6, Xue and Huang 2.4.">
+          <figcaption class="long">Upper end of the gain-ratio range for binomial gains \(a_i=\binom{r+1}{i}\). Grey: \(\sup\mathcal K_H\), the Hurwitz boundary. Red: Lemma 6(a). For \(r=2\) every sector inside \((0,9)\) has a certificate (Lemma 7(b)) and 9 itself is excluded; hatched bars are the largest \(k_2\) for which certificates with lower end 0.05 were found numerically and checked in exact rational arithmetic. Blue: quadratic certificates (\(\beta=0\)), lower end 0.05, which here give the same values as the circle criterion for the sector \([0.05,\kappa_+]\). Green: \((0,2+2/r)\) of Xue and Huang (2018).</figcaption>
+        </figure>
       </article>
 
       <article class="result-card" id="fast" aria-labelledby="fast-title">
@@ -145,13 +150,13 @@
       </article>
 
       <article class="result-card" id="constants" aria-labelledby="constants-title">
-        <p class="result-tag">Theorem 8 · Remark 16</p>
+        <p class="result-tag">Theorem 8 (boundedness) · Remark 16</p>
         <h3 class="media-group-title" id="constants-title">An explicit observer-gain threshold and noise level, and how conservative they are</h3>
         <p class="card-text">Under Assumptions 1&ndash;3 and with a fast certificate, for every \(\ell\ge\ell^\ast\), every \(\delta\le\delta^\ast(\ell)\) and initial states in the sets of Theorem 8, the plant stays in \(\Omega_{c+1/2}(t)\subset K\) (conclusion (i)) and</p>
         <div class="eq">\[ |\sigma(t)-\hat\sigma(t)|\le c_\eta E_0\ell^re^{-\lambda\ell t}+\frac{c_w\Lambda_1}{\ell}+c_\nu\delta\ell^r \qquad (11) \]</div>
-        <p class="card-text">The threshold \(\ell^\ast=\max\{1,\ell_1,\ell_2,\ell_3\}\) and the noise level \(\delta^\ast(\ell)\) are given by plant constants and the networks' Lipschitz constants. Section 5.1 evaluates all of them for \(\kappa_c=5\), a gain ratio between 4.5 and 5.5, outside the range \((0,3)\) of earlier conditions; \(\kappa_+=5.5\) also exceeds the circle-criterion bound 5 of Table 1.</p>
+        <p class="card-text">The threshold \(\ell^\ast=\max\{\ell_1,\ell_2,\ell_3\}\) and the noise level \(\delta^\ast(\ell)\) are given by plant constants and the networks' Lipschitz constants; \(\ell_3\) is the smallest gain from which on the peaking time \(t_\ell\) is at most \(T_0\), and \(\max\{1,2c_0/(\lambda T_0),4r^2/(\lambda T_0)^2\}\) is an explicit upper bound on it. Section 5.1 evaluates all of them for \(\kappa_c=5\), a gain ratio between 4.5 and 5.5, outside the range \((0,3)\) of earlier conditions; \(\kappa_+=5.5\) also exceeds the circle-criterion bound 5 of Table 1.</p>
         <figure class="card-figure">
-          <img src="assets/constants.png?v=20261208" width="1280" height="528" alt="Logarithmic chart from 1 to 10 to the 14: Lambda 1 is 1.3 thousand by the theorem and 4.2 observed; ell 1 is 8.3 times 10 to the 4; ell 2 is 5.6 times 10 to the 10; ell star is 1.3 times 10 to the 13 by the theorem and 10 to the 3 observed.">
+          <img src="assets/constants.png?v=20261209" width="1280" height="528" alt="Logarithmic chart from 1 to 10 to the 12: Lambda 1 is 1.3 thousand by the theorem and 4.2 observed; ell 1 is 8.3 times 10 to the 4; ell 3 is 4.0 times 10 to the 7; ell star, equal to ell 2, is 5.6 times 10 to the 10 by the theorem and 10 to the 3 observed.">
           <figcaption class="long">The values of Table 2 on one logarithmic axis. Observed: the largest rate of \(\sigma\) for \(\ell=100\) after 0.5 s, and the smallest tested gain for which conclusion (i) of Theorem 8 holds on \([0,2]\) s along the trajectory of Section 5.1. \(\delta^\ast(\ell^\ast)\) is in the table only.</figcaption>
         </figure>
         <div class="choice-table">
@@ -161,13 +166,18 @@
             <tbody>
               <tr><td>\(\Lambda_1\)</td><td>\(1.3\times10^3\)</td><td>\(4.2\)</td></tr>
               <tr><td>\(\ell_1\)</td><td>\(8.3\times10^4\)</td><td></td></tr>
-              <tr><td>\(\ell_2\)</td><td>\(5.6\times10^{10}\)</td><td></td></tr>
-              <tr><td>\(\ell^\ast=\ell_3\)</td><td>\(1.3\times10^{13}\)</td><td>\(10^3\)</td></tr>
-              <tr><td>\(\delta^\ast(\ell^\ast)\)</td><td>\(4.5\times10^{-35}\)</td><td></td></tr>
+              <tr><td>\(\ell_3\)</td><td>\(4.0\times10^7\)</td><td></td></tr>
+              <tr><td>\(\ell^\ast=\ell_2\)</td><td>\(5.6\times10^{10}\)</td><td>\(10^3\)</td></tr>
+              <tr><td>\(\delta^\ast(\ell^\ast)\)</td><td>\(2.5\times10^{-30}\)</td><td></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="card-text">The threshold \(\ell^\ast\) exceeds the observed gain by ten orders of magnitude, and the error is below \(10^{-3}\) already for \(\ell=20\). Three worst-case steps cause the gap (Remark 16). The speed bound assumes the largest input that the saturations allow, so \(\Lambda_1\) is about 300 times the observed rate of \(\sigma\) after the transient. The explicit certificate has \(\alpha=0.020\) and \(\bar w/\underline w=88\). And \(\ell_3\) replaces a logarithm by a square root. Theorem 8 therefore shows which constants set the observer gain, rather than a gain for tuning. Likewise, here Theorem 13(b) needs \(\delta\le10^{-37}\), and \(C_2=5\times10^5\). Suprema over \(K\) are taken on a grid, so the table gives orders of magnitude, not certified bounds.</p>
+        <p class="card-text">Suprema over \(K\) are interval branch-and-bound upper bounds, with a relative margin of \(10^{-12}\) for rounding. The threshold \(\ell^\ast\) exceeds the observed gain by seven orders of magnitude, and the error is below \(10^{-3}\) already for \(\ell=20\). Two worst-case steps cause the gap (Remark 16). The speed bound assumes the largest input that the saturations allow, so \(\Lambda_1\) is about 300 times the observed rate of \(\sigma\) after the transient. The explicit certificate has \(\alpha=0.020\) and \(\bar w/\underline w=88\), so \(c_w=2\times10^5\). Theorem 8 therefore shows which constants set the observer gain, rather than a gain for tuning. Likewise, here Theorem 13(b) needs \(\delta\le1.3\times10^{-30}\), and \(C_2=5\times10^5\).</p>
+        <details class="data">
+          <summary>A linear example in which \(\ell^\ast\) can be simulated (this page only, not in the manuscript)</summary>
+          <p class="card-text">With a constant gain ratio of 1 the same constants are small enough to simulate. Plant \(\ddot x_1=-x_1-\dot x_1+\kappa_0(u+d)\) with \(\kappa_0=1\) and \(\hat g=1\), so \(\kappa\equiv1\); drift model \(\hat f=0.95f\); constant \(|d|\le0.1\); \(r=2\), \(a=(3,3,1)\); controller \(\gamma=-1.12x_1-1.00x_2\), \(V=0.337\,x^\top Px\) with \(A_c^\top P+PA_c=-I\), \(x(0)=(0.903,0)\), \(K=\Omega_{c+1}\), the box of \(K\), \(M=1.43\bar\sigma\), the quadratic certificate of Lemma 6(b). Then \(\ell_1=36\), \(\ell_2=\ell_3=2.9\times10^4=\ell^\ast\), and \(\delta^\ast(\ell^\ast)=7.4\times10^{-15}\). These five design values were chosen numerically to make \(\ell^\ast\) small. Suprema over \(K\) are in closed form except the speed bound \(v_K\), the largest value on a boundary grid of 20001 points with a relative margin of \(10^{-6}\).</p>
+          <p class="card-text">A noise-free run at \(\ell=\ell^\ast\) over 0.3 s (Runge&ndash;Kutta step \(1/(20\ell)\)) keeps \(V\) at most 0.414, below \(c+\frac12=0.914\), as in conclusion (i), and the estimation error stays below the bound (11) at every recorded time; at 0.3 s the bound is 0.025 and the error \(5.0\times10^{-6}\). The example shows that the hypotheses of Theorem 8 can be met at a simulated gain; it has \(\kappa\equiv1\), so it says nothing about gain ratios up to 9, and the admitted noise is still far below sensor noise.</p>
+        </details>
       </article>
 
       <article class="result-card" id="accuracy" aria-labelledby="accuracy-title">
@@ -226,21 +236,21 @@
           </table>
         </div>
         <p class="table-note">\(\rho\) is the drift residual of Proposition 14; the tilde marks the errors of the disturbance estimate, of the torque estimate \(\hat H\hat\sigma\) and of the tracking, with norms over the two joints and 1 ms samples. For B3 the lumped disturbance and the residual refer to the current network, and for B1 the torque estimate also contains \(h\).</p>
-        <p class="card-text">The Jacobian penalty of P2 reduces the largest rate of the residual from 62.6 to 3.63 but changes the rms errors little; as P2 also has the smaller value error, this comparison does not isolate the slope. P3 does: it changes only the value of the drift of P2, triples the largest residual, and leaves its largest rate and the estimation and tracking errors unchanged to the digits shown, consistent with Proposition 14. Reading \(\hat H\hat\sigma\) as the external torque needs a small uniform model error, whereas the accuracy of \(\hat\sigma\) does not: P3 has the estimation error of P2 but a torque error of 1.10 N m. The online network of B3 gives the smallest estimation and tracking errors but eleven times the external-torque error of P2; its adaptation absorbs part of the external torque, and Theorem 8 does not cover B3.</p>
+        <p class="card-text">The Jacobian penalty of P2 reduces the largest rate of the residual from 62.6 to 3.63 but changes the rms errors little; as P2 also has the smaller value error, this comparison does not isolate the slope. P3 does: it changes only the value of the drift of P2, triples the largest residual, and leaves its largest rate and the estimation and tracking errors unchanged to the digits shown, consistent with Proposition 14. Over five seeds of training and noise, every comparison above holds, and the largest residual rate is 63 to 122 for P1 and 3.0 to 6.0 for P2. Reading \(\hat H\hat\sigma\) as the external torque needs a small uniform model error, whereas the accuracy of \(\hat\sigma\) does not: P3 has the estimation error of P2 but a torque error of 1.10 N m. The online network of B3 gives the smallest estimation and tracking errors but eleven times the external-torque error of P2; its adaptation absorbs part of the external torque, and Theorem 8 does not cover B3.</p>
         <p class="card-text">Table 3 is one of eight settings, with \(\ell\in\{40,60\}\), \(\delta\in\{5\times10^{-5},2\times10^{-4}\}\) and a second external torque with a steeper step of 1 N m. In all eight, the external-torque errors of P1 and P2 are at most 0.14 times those of B2 and B3, and B3 has the smallest estimation error. With the second torque, however, B2 has smaller estimation and tracking errors than P1&ndash;P3: the networks reproduce the steep Coulomb friction, which the inverse inertia model amplifies when evaluated at the estimate. A learned drift can thus lower \(\Lambda_1\) through the slope of its residual and raise the observer gain it needs through its own Lipschitz constant.</p>
       </article>
     </section>
 
     <section class="page-width section-space" id="proofs" aria-labelledby="proofs-title">
       <h2 id="proofs-title">Proof, step by step</h2>
-      <p class="section-description">Theorem 8 is proved in four steps (Section 4.1). It uses Lemma 4 and assumes a fast certificate (Definition 5); Lemma 6 gives one when (9) holds, and Lemma 7 gives (9) explicitly for \(r\le2\). Steps 1&ndash;3 below collect what the proof uses, steps 4&ndash;6 follow its Steps 1&ndash;4, and steps 7 and 8 add the instability result and the accuracy limit. Each step gives what it proves, why it matters, one key formula, where it is in the manuscript, and an example. The proof map marks the current step.</p>
+      <p class="section-description">Theorem 8 is proved in four steps (Section 4.1). It uses Lemma 4 and assumes a fast certificate (Definition 5); Lemma 6 gives one when (9) holds, and Lemma 7 gives (9) explicitly for one input and \(r\le2\). Steps 1&ndash;3 below collect what the proof uses, steps 4&ndash;6 follow its Steps 1&ndash;4, and steps 7 and 8 add the instability result and the accuracy limit. Each step gives what it proves, why it matters, one key formula, where it is in the manuscript, and an example. The proof map marks the current step.</p>
 
       <div class="ps" id="proof-steps">
         <figure class="proof-map ps-map">
           <div class="proof-map-scroll" tabindex="0" role="group" aria-label="Proof map, scrolls sideways on narrow screens">
-            <img src="assets/proof_map.svg?v=20261209" width="1040" height="460" alt="Dependence diagram. Lemma 4 parts (a) and (c) lead to Proposition 10, part (b) to Lemma 6 and part (c) to Theorem 8. Lemma 7 gives condition (9) of Lemma 6, whose function is a fast certificate (Definition 5), the hypothesis of Theorem 8. Theorem 8 and Proposition 10 lead to Corollary 11; Theorem 8 and Proposition 10 lead to Proposition 15 parts (a) and (c); Theorem 8 through bound (11) leads to Theorem 13 part (b). Proposition 14 bounds Lambda 1 in Theorem 8. Remark 12 rules out a common certificate.">
+            <img src="assets/proof_map.svg?v=20261209b" width="1040" height="460" alt="Dependence diagram. Lemma 4 parts (a) and (c) lead to Proposition 10, part (b) to Lemma 6 and part (c) to Theorem 8. Lemma 7 gives condition (9) of Lemma 6, whose function is a fast certificate (Definition 5), the hypothesis of Theorem 8. Theorem 8 and Proposition 10 lead to Corollary 11; Theorem 8 and Proposition 10 lead to Proposition 15 parts (a) and (c); Theorem 8 through bound (11) leads to Theorem 13 part (b). Proposition 14 bounds Lambda 1 in Theorem 8. Remark 12 rules out a common certificate.">
           </div>
-          <figcaption class="long">Solid arrows: used in the proof; letters name the part used. For \(r\le2\), Lemma 7 gives condition (9) of Lemma 6(a), whose function is a fast certificate (Definition 5), the hypothesis of Theorem 8; Corollary 11 combines this certificate with Proposition 10. Proposition 15 carries Theorem 8 (part (a)) and Proposition 10 (part (c)) to several inputs; its part (b) also uses the matrix \(P_1\) of Lemma 6(b) (arrow not drawn). Dashed: Proposition 14 bounds \(\Lambda_1\), which enters \(\ell_2\) and the bound (11) used by Theorem 13(b). Dotted: the switching example of Remark 12 rules out a certificate common to all frozen systems on the whole Hurwitz range, which is why the certificate may change with the gain ratio.</figcaption>
+          <figcaption class="long">Solid arrows: used in the proof; letters name the part used. For one input and \(r\le2\), Lemma 7 gives condition (9) of Lemma 6(a), whose function is a fast certificate (Definition 5), the hypothesis of Theorem 8; Corollary 11 combines Theorem 8, applied with this certificate, with Proposition 10. Proposition 15 carries Theorem 8 (part (a)) and Proposition 10 (part (c)) to several inputs; its part (b) also uses the matrix \(P_1\) of Lemma 6(b) (arrow not drawn). Dashed: Proposition 14 bounds \(\Lambda_1\), which enters \(\ell_2\) and the bound (11) used by Theorem 13(b). Dotted: the switching example of Remark 12 rules out a certificate common to all frozen systems on the whole Hurwitz range, which is why the certificate may change with the gain ratio.</figcaption>
         </figure>
 
         <nav class="ps-nav" aria-label="Proof steps">
@@ -296,7 +306,7 @@
             <h3 class="ps-title" id="proof-step-2-title" tabindex="-1">A certificate from a matrix inequality, explicit for r &le; 2</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>If the matrix inequality (9) holds on the sector, a quadratic form plus the integral of \(\psi\) is a fast certificate; (9) can be met for every sector when \(r=1\), and exactly when \(k_2&lt;a_1a_2/a_3\) (that is, 9 for \(a=(3,3,1)\)) when \(r=2\).</dd>
+              <dd>If the matrix inequality (9) holds on the sector, a quadratic form plus the integral of \(\psi\) is a fast certificate; for one input and \(0&lt;k_1\le k_2\), (9) can be met for every such sector when \(r=1\), and exactly when \(k_2&lt;a_1a_2/a_3\) (that is, 9 for \(a=(3,3,1)\)) when \(r=2\).</dd>
               <dt>Why it matters</dt>
               <dd>Theorem 8 assumes a fast certificate (Definition 5). Lemma 6 gives one whenever (9) holds, and a sufficient condition for (9) that is linear in \(P\), \(\beta\) and a multiplier \(\tau\ge0\). Lemma 7 gives \(P\), \(\beta\) and \(\alpha\) explicitly, so the constants in \(\ell^\ast\) can be computed. The integral term matters: for binomial gains no quadratic form decreases along both \(A_f(5)\) and \(A_f(1)\), which govern the fast system with \(\kappa=5\) near the origin and at large amplitude, respectively (Remark 12). Conversely, no fast certificate exists unless \([\kappa_-,\kappa_+]\subset\mathcal K_H\).</dd>
               <dt>Key formula</dt>
@@ -324,7 +334,7 @@
               <dt>What it proves</dt>
               <dd>When the gain ratio and the lumped disturbance move, the certificate changes only as allowed by (W4), and while the plant is in \(K\) they move at rates at most \(\mu_\kappa\) and \(\Lambda_1\), which do not depend on \(\ell\).</dd>
               <dt>Why it matters</dt>
-              <dd>Along a solution the parameter \(p=(\kappa,\sigma)\) moves, so \(\dot W\) gets two extra terms. The first, \(w_\kappa\mu_\kappa|\eta|^2\), is dominated by the decay \(\alpha\ell\) once \(\ell\ge\ell_1\). The second, \(w_\sigma\Lambda_1|\eta|\), becomes part of the term \(c_w\Lambda_1/\ell\) of (11). Slow variation cannot be dropped: with binomial gains, a gain ratio that switches between 0.05 and 7, both in \((0,9)\), with period \(3.4/\ell\) and 60% of it at 0.05, gives the linear fast system a growing mode for every \(\ell\) (Remark 12).</dd>
+              <dd>Along a solution the parameter \(p=(\kappa,\sigma)\) moves, so \(\dot W\) gets two extra terms. The first, \(w_\kappa\mu_\kappa|\eta|^2\), is dominated by the decay \(\alpha\ell\) once \(\ell\ge\ell_1\). The second, \(w_\sigma\Lambda_1|\eta|\), becomes part of the term \(c_w\Lambda_1/\ell\) of (11). Slow variation cannot be dropped for the whole Hurwitz range: with binomial gains, a gain ratio that switches between 0.05 and 7, both in \((0,9)\), with period \(3.4/\ell\) and 60% of it at 0.05, gives the linear fast system a growing mode for every \(\ell\) (Remark 12).</dd>
               <dt>Key formula</dt>
               <dd>
                 <div class="eq">\[ \dot W\le\nabla W_p(\eta)^\top\dot\eta+w_\kappa|\dot\kappa||\eta|^2+w_\sigma|\dot\sigma||\eta| \]</div>
@@ -348,7 +358,7 @@
             <h3 class="ps-title" id="proof-step-4-title" tabindex="-1">While the plant is in K, the observer error decays</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>Up to the time \(\mathcal T\) at which \(V\) first exceeds \(c+1\), the plant is in \(K\), and there the scaled observer error decays at rate \(\lambda\ell\) to the level \(c_w\Lambda_1/\ell+c_\nu\delta\ell^r\), for \(\ell\ge\ell_1\). Here \(V\) and its level \(c\) are those of the nominal loop in Assumption 1.</dd>
+              <dd>Up to the time \(\mathcal T\) at which \(V\) first exceeds \(c+1\), the plant is in \(K\), and there, for \(\ell\ge\ell_1\) and \(\ell\ge1\), the scaled observer error is at most a transient that decays at rate \(\lambda\ell\) plus the level \(c_w\Lambda_1/\ell+c_\nu\delta\ell^r\). Here \(V\) and its level \(c\) are those of the nominal loop in Assumption 1.</dd>
               <dt>Why it matters</dt>
               <dd>The bounds used here, from Assumption 2, Lemma 4(c) and the rates \(\mu_\kappa\) and \(\Lambda_1\), hold only while the plant is in \(K\). The proof therefore works on \([0,\mathcal T)\) first and shows in step 5 that \(\mathcal T\) is the end of the solution. Without \(\ell\ge\ell_1\), the terms \(w_1L_\Delta\) and \(w_\kappa\mu_\kappa\) could cancel the decay \(\alpha\ell\).</dd>
               <dt>Key formula</dt>
@@ -374,7 +384,7 @@
             <h3 class="ps-title" id="proof-step-5-title" tabindex="-1">The plant does not leave K</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>For \(\ell\ge\ell^\ast\) and \(\delta\le\delta^\ast(\ell)\), \(V\) stays at most \(c+\frac12\) on \([0,\mathcal T)\), so \(\mathcal T\) is the end \(T_{\max}\) of the solution and the plant does not leave \(K\).</dd>
+              <dd>Under Assumptions 1&ndash;3, a fast certificate and the initial conditions of Theorem 8, for \(\ell\ge\ell^\ast\) and \(\delta\le\delta^\ast(\ell)\), \(V\) stays at most \(c+\frac12\) on \([0,\mathcal T)\), so \(\mathcal T\) is the end \(T_{\max}\) of the solution and the plant does not leave \(K\).</dd>
               <dt>Why it matters</dt>
               <dd>Step 4 needs the plant in \(K\); this step closes the argument without circular reasoning. Before \(t_\ell\) the observer may peak, but the saturations bound the input, so \(V\) grows by at most \(V_1t\le\frac12\); this needs \(t_\ell\le T_0\), which \(\ell\ge\ell_3\) gives. After \(t_\ell\) the input error is at most \(\bar\varepsilon\), and by Assumption 1 this keeps \(V\) at most \(c+\frac12\). If \(\mathcal T\) ended before \(T_{\max}\), continuity would give \(V\le c+1\) beyond it, a contradiction.</dd>
               <dt>Key formula</dt>
@@ -400,9 +410,9 @@
             <h3 class="ps-title" id="proof-step-6-title" tabindex="-1">Conclusions: the solution exists for all time and obeys (11)</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>The solution exists on \([0,\infty)\), the plant stays in \(\Omega_{c+1/2}(t)\subset K\), the estimation error obeys (11) for all \(t\ge0\), and \(\limsup_{t\to\infty}V\le\frac{c_4}{c_3}\bigl(C_\varepsilon(\frac{c_w\Lambda_1}{\ell}+c_\nu\delta\ell^r)+c_g\delta\bigr)\).</dd>
+              <dd>Under the same conditions, the unique Carath&eacute;odory solution exists on \([0,\infty)\), the plant stays in \(\Omega_{c+1/2}(t)\subset K\), \(|\sigma-\hat\sigma|\) and \(\ell|x-\hat x|\) obey (11) for all \(t\ge0\), and \(\limsup_{t\to\infty}V\le\frac{c_4}{c_3}\bigl(C_\varepsilon(\frac{c_w\Lambda_1}{\ell}+c_\nu\delta\ell^r)+c_g\delta\bigr)\).</dd>
               <dt>Why it matters</dt>
-              <dd>A bounded solution cannot end in finite time, so \(T_{\max}=\infty\); without this, the bounds of steps 4 and 5 would hold only up to a possible escape time. Bound (11) has three terms: the peaking, which decays at rate \(\lambda\ell\); the rate of \(\sigma\) divided by \(\ell\); and the noise amplified by \(\ell^r\). Corollary 11, Theorem 13(b) and Proposition 15(a) start from here.</dd>
+              <dd>A bounded solution cannot end in finite time, so \(T_{\max}=\infty\); without this, the bounds of steps 4 and 5 would hold only up to a possible escape time. Bound (11) has three terms: the peaking, which decays at rate \(\lambda\ell\); the rate of \(\sigma\) divided by \(\ell\); and the noise amplified by \(\ell^r\). As \(t\to\infty\) the transient vanishes, which bounds \(\limsup|\varepsilon|\), and the comparison lemma applied to \(\dot V\le-c_3V+c_4|\varepsilon|\) then bounds \(\limsup V\). Corollary 11, Theorem 13(b) and Proposition 15(a) start from here.</dd>
               <dt>Key formula</dt>
               <dd>
                 <div class="eq">\[ |\sigma(t)-\hat\sigma(t)|\le c_\eta E_0\ell^re^{-\lambda\ell t}+\frac{c_w\Lambda_1}{\ell}+c_\nu\delta\ell^r \qquad (11) \]</div>
@@ -412,8 +422,8 @@
               <dt>In an example</dt>
               <dd>
                 <figure class="ps-figure">
-                  <img src="assets/constants.png?v=20261208" width="1280" height="528" loading="lazy" alt="Logarithmic chart from 1 to 10 to the 14: Lambda 1 is 1.3 thousand by the theorem and 4.2 observed; ell 1 is 8.3 times 10 to the 4; ell 2 is 5.6 times 10 to the 10; ell star is 1.3 times 10 to the 13 by the theorem and 10 to the 3 observed.">
-                  <figcaption class="long">The constants of Table 2 for the example of Section 5.1 (\(\kappa_c=5\)), computed on a grid with the simulation code (orders of magnitude, not certified bounds), on one logarithmic axis next to the observed values. The threshold \(\ell^\ast\) exceeds the smallest tested gain for which conclusion (i) holds on \([0,2]\) s by ten orders of magnitude; Remark 16 names the three worst-case steps that cause the gap.</figcaption>
+                  <img src="assets/constants.png?v=20261209" width="1280" height="528" loading="lazy" alt="Logarithmic chart from 1 to 10 to the 12: Lambda 1 is 1.3 thousand by the theorem and 4.2 observed; ell 1 is 8.3 times 10 to the 4; ell 3 is 4.0 times 10 to the 7; ell star, equal to ell 2, is 5.6 times 10 to the 10 by the theorem and 10 to the 3 observed.">
+                  <figcaption class="long">The constants of Table 2 for the example of Section 5.1 (\(\kappa_c=5\)), with suprema over \(K\) as interval branch-and-bound upper bounds, on one logarithmic axis next to the observed values. The threshold \(\ell^\ast\) exceeds the smallest tested gain for which conclusion (i) holds on \([0,2]\) s by seven orders of magnitude; Remark 16 names the two worst-case steps that cause the gap.</figcaption>
                 </figure>
               </dd>
             </dl>
@@ -425,9 +435,9 @@
             <h3 class="ps-title" id="proof-step-7-title" tabindex="-1">Outside the closure of the Hurwitz range an equilibrium is unstable for large observer gains</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>With constant \(d\), no noise and \(\gamma=\gamma(x)\), an equilibrium at which \(p_{\kappa^\ast}\) has a root with positive real part is unstable for all large \(\ell\); for one input and \(r\le2\) this is the case whenever \(\kappa^\ast\notin[0,\kappa_H]\), where \(\kappa_H:=\sup\mathcal K_H\) (9 for \(r=2\) and binomial gains).</dd>
+              <dd>With constant \(d\), no noise and \(\gamma=\gamma(x)\), an equilibrium that meets the conditions of Proposition 10 (\(x^\ast\) inside the box \(\mathcal B\), \(|S(\chi^\ast)|&lt;M\), \(g(\chi^\ast)\ne0\), the functions \(C^1\) nearby) and at which \(p_{\kappa^\ast}\) has a root with positive real part is unstable for all large \(\ell\); for one input and \(r\le2\) this is the case whenever \(\kappa^\ast\notin[0,\kappa_H]\), where \(\kappa_H:=\sup\mathcal K_H\) (9 for \(r=2\) and binomial gains).</dd>
               <dt>Why it matters</dt>
-              <dd>It shows how far the sufficient condition of steps 2&ndash;6 can go at equilibria: under Assumptions 1&ndash;3 and for \(r\le2\), \([\kappa_-,\kappa_+]\subset\mathcal K_H\) gives the conclusions of Theorem 8 with the certificate of Lemma 7. Near the equilibrium the saturations are inactive, and the Jacobian divided by \(\ell\) tends to \(\mathrm{diag}(0,A_f(\kappa^\ast))\); by Lemma 4(a) the eigenvalues of \(A_f(\kappa^\ast)\) are the roots of \(p_{\kappa^\ast}\). The gap left is the boundary \(\kappa^\ast=\kappa_H\) and ratios that leave \(\mathcal K_H\) only away from equilibria, which remove the guarantee without implying instability.</dd>
+              <dd>It shows how far the sufficient condition of steps 2&ndash;6 can go at equilibria: for one input and \(r\le2\), \([\kappa_-,\kappa_+]\subset\mathcal K_H\) gives a certificate by Lemma 7, and then the conclusions of Theorem 8 under its assumptions and its gain, noise and initial conditions. Near the equilibrium the saturations are inactive, and the Jacobian divided by \(\ell\) tends to \(\mathrm{diag}(0,A_f(\kappa^\ast))\); by Lemma 4(a) the eigenvalues of \(A_f(\kappa^\ast)\) are the roots of \(p_{\kappa^\ast}\). The gap left is the boundary \(\kappa^\ast=\kappa_H\) and ratios that leave \(\mathcal K_H\) only away from equilibria, which remove the guarantee without implying instability.</dd>
               <dt>Key formula</dt>
               <dd>
                 <div class="eq">\[ \ell^{-1}J_\ell\to\mathrm{diag}\bigl(0,A_f(\kappa^\ast)\bigr)\quad(\ell\to\infty),\qquad \det(sI-A_f(\kappa))=p_\kappa(s) \]</div>
@@ -450,9 +460,9 @@
             <h3 class="ps-title" id="proof-step-8-title" tabindex="-1">An accuracy limit, whose order the ESO attains for small noise</h3>
             <dl class="ps-items">
               <dt>What it proves</dt>
-              <dd>If \(|\sigma|\le\Lambda_0\), \(|\dot\sigma|\le\Lambda_1\) and \(|\nu|\le\delta\), no causal estimator guarantees an asymptotic error below \(\Phi_r(\delta)\) of (12) (part (a)); under the hypotheses of Theorem 8, the gain \(\ell_{\rm opt}\) gives an error of order \(\delta^{1/(r+1)}\Lambda_1^{r/(r+1)}\), provided \(\ell_{\rm opt}\ge\ell^\ast\) and \(\delta\le\delta^\ast(\ell_{\rm opt})\) (part (b)).</dd>
+              <dd>For \(x_1^{(r)}=\mathcal V[y]+\sigma\), \(y=x_1+\nu\) with a causal operator \(\mathcal V\) as in Theorem 13(a), \(|\sigma|\le\Lambda_0\), \(|\dot\sigma|\le\Lambda_1\) and \(|\nu|\le\delta\), no causal estimator guarantees an asymptotic error below \(\Phi_r(\delta)\) of (12) (part (a)); under the hypotheses of Theorem 8 with \(\delta&gt;0\) and \(\Lambda_1&gt;0\), the gain \(\ell_{\rm opt}\) gives the asymptotic error bound (13), of order \(\delta^{1/(r+1)}\Lambda_1^{r/(r+1)}\), provided \(\ell_{\rm opt}\ge\ell^\ast\) and \(\delta\le\delta^\ast(\ell_{\rm opt})\) (part (b)).</dd>
               <dt>Why it matters</dt>
-              <dd>It shows how good a bound like (11) can be. Part (a) builds two disturbance&ndash;noise pairs that give the same output, so at every time with \(|\sin\omega t|=1\) any estimator is off by at least \(A\), half their difference, in one of the two cases. Part (b) minimizes the last two terms of (11) over \(\ell\). Together: when the second term of (12) is the smaller one, the ESO is optimal up to the factor \(C_r\) in this worst-case, asymptotic sense.</dd>
+              <dd>It shows how good a bound like (11) can be. Part (a) builds two disturbance&ndash;noise pairs that give the same output, so at every time with \(|\sin\omega t|=1\) any estimator is off by at least \(A\), half their difference, in one of the two cases; such times recur without end, so in one of the two cases the \(\limsup\) of the error is at least \(A\). Part (b) minimizes the last two terms of (11) over \(\ell\). Together: when the second term of (12) is the smaller one, the ESO is optimal up to the factor \(C_r\) in this worst-case, asymptotic sense.</dd>
               <dt>Key formula</dt>
               <dd>
                 <div class="eq">\[ y=x_1^\pm+\nu_\pm=\bar x_1,\qquad \max_\pm|\sigma_\pm(t)-\hat\sigma(t)|\ge|\sigma_+(t)-\sigma_-(t)|/2=A\ \text{ when }|\sin\omega t|=1 \]</div>
@@ -478,8 +488,9 @@
     <section class="page-width section-space" id="citation" aria-labelledby="citation-title">
       <h2 id="citation-title">Citation</h2>
       <pre><code>@article{learned_eso_2026,
-  title   = {Extended state observers with learned nominal models:
-             gain-mismatch tolerance and accuracy limits},
+  title   = {Learned-model extended state observers: gain mismatch
+             up to the {Hurwitz} limit for relative degree two, and
+             noise-limited accuracy},
   author  = {You, Sesun and Kim, Wonhee},
   note    = {Manuscript in preparation},
   url     = {https://learned-eso.github.io/},
@@ -488,8 +499,8 @@
     </section>
   </main>
 
-  <script src="site.js?v=20261209"></script>
+  <script src="site.js?v=20261209b"></script>
   <script src="site_extra.js?v=20261208"></script>
-  <script src="proof_steps.js?v=20261209"></script>
+  <script src="proof_steps.js?v=20261209b"></script>
 </body>
 </html>

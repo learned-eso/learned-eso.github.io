@@ -7,6 +7,7 @@
   var byId = document.getElementById("loop-toggle");
   if (byId && toggles.indexOf(byId) < 0) toggles.push(byId);
   if (!loops.length) return;
+  var KO = /^ko\b/i.test(document.documentElement.getAttribute("lang") || "");   
   var wanted = true;                                   // the user's choice (Pause all / Play all)
   var visible = new Set();
   function sync(v) {
@@ -26,7 +27,7 @@
   toggles.forEach(function (toggle) {
     toggle.addEventListener("click", function () {
       wanted = !wanted;
-      toggles.forEach(function (b) { b.setAttribute("aria-pressed", wanted ? "true" : "false"); b.textContent = wanted ? "Pause all" : "Play all"; });
+      toggles.forEach(function (b) { b.setAttribute("aria-pressed", wanted ? "true" : "false"); b.textContent = wanted ? (KO ? "\uBAA8\uB450 \uBA48\uCDA4" : "Pause all") : (KO ? "\uBAA8\uB450 \uC7AC\uC0DD" : "Play all"); });
       loops.forEach(sync);
     });
   });
