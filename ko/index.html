@@ -79,8 +79,8 @@
           <figcaption>두 시간 척도, IV-A절 예제에서 \(\kappa_c=5\), 잡음 없음. 오차는 0.26 s(\(\ell=100\))와 0.057 s(\(\ell=500\)) 뒤로 1 아래에 머물지만, 이득비는 두 이득 모두 1.7 s 뒤에야 5.5 의 1% 안에 듭니다. 관측기 쪽에서 보면 섹터 비선형성은 느리게 변합니다(보조정리 4 다음 글, 비고 12).</figcaption>
         </figure>
         <figure class="media-card sim-clip">
-          <video class="loop" muted loop playsinline controls preload="none" width="1280" height="720" data-src="../videos/arm.mp4?v=20261208" poster="../videos/arm.jpg?v=20261208" aria-label="영상, 9.5초: P2 로 돌린 2관절 팔이 수직면에서 움직이고, 옆에 관절 1 의 외부 토크와 B2, B3, P2 세 실행의 추정값을 2 초에서 10 초까지 그림"></video>
-          <figcaption>2관절 팔, \(\ell=40\), \(\delta=5\times10^{-5}\) rad. P2 로 돌린 팔의 움직임 옆에 관절 1 의 외부 토크와 B2, B3, P2 의 추정값을 2 s 뒤부터 그렸습니다(IV-C절, 그림 3(b), 표 III).</figcaption>
+          <video class="loop" muted loop playsinline controls preload="none" width="1280" height="720" data-src="../videos/arm.mp4?v=20261210c" poster="../videos/arm.jpg?v=20261210c" aria-label="영상, 11.5초: P2 로 돌린 2관절 팔이 수직면에서 움직이고, 옆에 관절 1 의 외부 토크와 B2, B3, P2 세 실행의 추정값을 0 초에서 10 초까지 그림. 추정값의 초기 과도 구간은 축 밖으로 잘림"></video>
+          <figcaption>2관절 팔, \(\ell=40\), \(\delta=5\times10^{-5}\) rad. P2 로 돌린 팔의 움직임 옆에 관절 1 의 외부 토크와 B2, B3, P2 의 추정값을 0 s 부터 그렸고, 초기 과도 구간은 축 밖으로 잘립니다(IV-C절, 그림 3(b), 표 III).</figcaption>
         </figure>
         <figure class="media-card sim-clip">
           <video class="loop" muted loop playsinline controls preload="none" width="1280" height="720" data-src="../videos/sim_slope.mp4?v=20261210" poster="../videos/sim_slope.jpg?v=20261210" aria-label="영상, 12초: 2관절 팔에서 P1, P2, P3 의 잔차, 잔차 변화율, 추정 오차를 2 초에서 10 초까지 표 III 의 행과 나란히 그림. 최대 잔차 4.04, 1.41, 4.54, 최대 잔차 변화율 62.6, 3.63, 3.63, 추정 오차 rms 3.49, 3.30, 3.30"></video>
@@ -234,8 +234,8 @@
             <dt>P3</dt><dd>P2 의 드리프트에 상수 \((3,3)\) rad/s\(^2\) 를 더한 것</dd>
           </dl>
         </details>
-        <video class="loop single" muted loop playsinline controls preload="none" width="1280" height="720" poster="../videos/arm.jpg?v=20261208" data-src="../videos/arm.mp4?v=20261208" aria-label="영상, 9.5초: P2 로 돌린 2관절 팔이 수직면에서 움직이고, 옆에 관절 1 의 외부 토크와 B2, B3, P2 세 실행의 추정값을 2 초에서 10 초까지 그림"></video>
-        <p class="figure-note">왼쪽: P2 로 돌린 팔의 움직임(목표 자세는 연한 회색, 목표 끝점 경로는 가는 회색 선). 관절 1 의 회색 호는 그 관절의 외부 토크만큼 커집니다. 오른쪽: 관절 1 의 외부 토크(넓은 회색 띠)와 B2(파랑 일점쇄선), B3(초록 점선), P2(가는 빨강 실선)의 추정값 \(\hat H(y)\hat\sigma\) 를 2 s 뒤부터 그렸습니다(그림 3(b)와 같음). 2 s 전에는 추정값이 18.6 N m 까지 치솟습니다. 실제 시간, \(\ell=40\), \(\delta=5\times10^{-5}\) rad.</p>
+        <video class="loop single" muted loop playsinline controls preload="none" width="1280" height="720" poster="../videos/arm.jpg?v=20261210c" data-src="../videos/arm.mp4?v=20261210c" aria-label="영상, 11.5초: P2 로 돌린 2관절 팔이 수직면에서 움직이고, 옆에 관절 1 의 외부 토크와 B2, B3, P2 세 실행의 추정값을 0 초에서 10 초까지 그림. 추정값의 초기 과도 구간은 축 밖으로 잘림"></video>
+        <p class="figure-note">왼쪽: P2 로 돌린 팔의 움직임(목표 자세는 연한 회색, 목표 끝점 경로는 가는 회색 선). 관절 1 의 회색 호는 그 관절의 외부 토크만큼 커집니다. 오른쪽: 관절 1 의 외부 토크(넓은 회색 띠)와 B2(파랑 일점쇄선), B3(초록 점선), P2(빨강 파선)의 추정값 \(\hat H(y)\hat\sigma\) 를 0 s 부터 그렸습니다(그림 3(b)와 같음). 처음에 추정값이 18.6 N m 까지 치솟는 과도 구간은 세로축 밖으로 잘립니다. 실제 시간, \(\ell=40\), \(\delta=5\times10^{-5}\) rad.</p>
         <div class="choice-table">
           <table class="metrics-table">
             <caption>표 III. \(t\in[2,10]\) s 에서 2관절 팔 관측기들의 오차.</caption>
